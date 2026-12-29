@@ -38,15 +38,16 @@ result = optimize("KQLG-VNS", problem, evaluations=20000, replications=5, seed=1
 | [`example.py`](algorithms/example.py) | A small example with a made-up evaluation function |
 | [`test_algorithms.py`](algorithms/test_algorithms.py) | Self-check |
 
-### Option: random starting solutions
+### Versions of the initial solutions
 
-By default, KQLG-VNS starts from the 180 combinations of the knowledge-based rules, as described in the paper. These rules can generate a limited number of different combinations, for example when the bounds are tight. For such cases, the option `random_start` adds randomly generated solutions to the initial population:
+Different versions of the initial solutions have been added, so that they can be checked on different problems if required:
 
-```python
-result = optimize("KQLG-VNS", problem, random_start=180)          # 180 rule-based + 180 random solutions
-```
+| Version | Call | Initial solutions |
+|---|---|---|
+| Knowledge-based (default, as described in the paper) | `optimize("KQLG-VNS", problem)` | 180 combinations of the knowledge-based rules |
+| Knowledge-based and random | `optimize("KQLG-VNS", problem, random_start=180)` | The same 180 combinations and 180 randomly generated solutions; any other number can be chosen |
 
-This option is an addition to the version described in the paper. The added solutions count toward the evaluation budget.
+The second version is intended for problems in which the rules generate a limited number of different combinations, for example when the bounds are tight. It is an addition to the version described in the paper. All initial solutions count toward the evaluation budget. The option also works for K-VNS and KG-VNS.
 
 ## Materials from the paper
 
