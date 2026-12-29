@@ -19,7 +19,34 @@ The animation is therefore not suited to reproducing, checking, or comparing the
 
 ## Algorithms
 
-The algorithms are separate from the animation. KQLG-VNS is described in the paper: Algorithm 1 (granular move selection), Algorithm 2 (complete procedure), the rules for the starting solutions, the neighborhood operators, and the tuned parameters. In the study, it was connected to the inFACTS Studio model. A Python version that does not depend on a particular simulation model will be added here later, together with the ablation variants and the NSGA-II, MO-DE, and MO-PSO baselines.
+The folder [`algorithms`](algorithms) contains a Python version of KQLG-VNS, its ablation variants (VNS, K-VNS, KG-VNS), and the NSGA-II, MO-DE, and MO-PSO baselines. It is separate from the animation and does not depend on a particular simulation model: the user describes the module lines and supplies an evaluation function.
+
+> **This version was written from the description in the paper. It is not the code used in the study,** which is connected to inFACTS Studio.
+
+Where the paper leaves a detail open, the choice made here is marked `Choice:` in the code. Results depend on the evaluation model and can differ from those in the paper, including the ranking of the algorithms.
+
+```python
+from algorithms import Problem, optimize
+
+problem = Problem(lines, upper_bounds, evaluate, delay_limit=3)   # see example.py for the format
+result = optimize("KQLG-VNS", problem, evaluations=20000, replications=5, seed=1)
+```
+
+| File | Content |
+|---|---|
+| [`algorithms.py`](algorithms/algorithms.py) | The algorithms; only the Python standard library is needed |
+| [`example.py`](algorithms/example.py) | A small example with a made-up evaluation function |
+| [`test_algorithms.py`](algorithms/test_algorithms.py) | Self-check |
+
+### Option: random starting solutions
+
+By default, KQLG-VNS starts from the 180 combinations of the knowledge-based rules, as described in the paper. These rules can generate a limited number of different combinations, for example when the bounds are tight. For such cases, the option `random_start` adds randomly generated solutions to the initial population:
+
+```python
+result = optimize("KQLG-VNS", problem, random_start=180)          # 180 rule-based + 180 random solutions
+```
+
+This option is an addition to the version described in the paper. The added solutions count toward the evaluation budget.
 
 ## Materials from the paper
 
