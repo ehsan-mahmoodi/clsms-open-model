@@ -1,0 +1,15 @@
+{
+ "source": "Tuned parameter values and experimental settings as reported in the paper",
+ "algorithms": {
+  "VNS": {"archive_size": 180, "local_search_iterations": 10},
+  "K-VNS": {"archive_size": 180, "local_search_iterations": 30},
+  "KG-VNS": {"archive_size": 180, "neighborhood_size": 20, "local_search_iterations": 30, "granular": {"phi_min": 0.1, "phi_max": 0.9, "decay": 0.01}},
+  "KQLG-VNS": {"archive_size": 180, "neighborhood_size": 20, "local_search_iterations": 30, "q_learning": {"iterations": 50, "alpha": 0.1, "gamma": 0.9, "epsilon": 0.1}, "granular": {"phi_min": 0.1, "phi_max": 0.9, "decay": 0.01}},
+  "NSGA-II": {"population_size": 200, "elite_size": 60, "crossover_rate": 0.9, "mutation_rate": 0.1},
+  "MO-DE": {"population_size": 100, "elite_size": 30, "crossover_rate": 0.8, "mutation_rate": 0.1, "scaling_factor": 0.8},
+  "MO-PSO": {"population_size": 100, "inertia_weight": 0.7, "cognitive": 1.5, "social": 1.5}
+ },
+ "stopping": {"max_evaluations": 20000, "time_limit_h": 2, "rule": "whichever is reached first"},
+ "runs_per_instance": 30, "replications_per_evaluation": 5, "delay_limit_days": 3,
+ "irace": {"budget_per_algorithm": 2000, "initial_instances": 30, "repetitions": 10, "criterion": "hypervolume"}
+}
